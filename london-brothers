@@ -1,0 +1,106 @@
+london-brothers/
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Brothers</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#000; color:#fff; }
+.header { padding:15px; font-size:22px; font-weight:bold; color:red; }
+.card { background:#111; margin:10px; padding:12px; border-radius:12px; }
+button { width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white; }
+.cart {
+  position:fixed;
+  bottom:10px;
+  left:10px;
+  right:10px;
+  background:red;
+  padding:15px;
+  text-align:center;
+  border-radius:12px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🍔 London Brothers</div>
+
+<div class="card">
+  <h3>911 Burger</h3>
+  <button onclick="order('911 Burger')">+ Add</button>
+</div>
+
+<div class="card">
+  <h3>Chicken Bao</h3>
+  <button onclick="order('Chicken Bao')">+ Add</button>
+</div>
+
+<div class="cart" onclick="goKitchen()">
+🧑‍🍳 Open Kitchen Panel
+</div>
+
+<script>
+function order(item){
+  let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+
+  orders.push({
+    id: Date.now(),
+    items: item,
+    status: "NEW"
+  });
+
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  alert("Order sent 🔥");
+}
+
+function goKitchen(){
+  window.location.href = "kitchen.html";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Panel</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#111; color:#fff; }
+.header { padding:15px; background:red; font-size:20px; font-weight:bold; }
+.order { background:#222; margin:10px; padding:12px; border-radius:10px; }
+.status { color:lime; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<div class="header">🧑‍🍳 LIVE ORDERS</div>
+
+<div id="list"></div>
+
+<script>
+function load(){
+  let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+
+  document.getElementById("list").innerHTML =
+    orders.map(o => `
+      <div class="order">
+        <b>Order #${o.id}</b><br><br>
+        ${o.items}<br>
+        Status: <span class="status">${o.status}</span>
+      </div>
+    `).join("");
+}
+
+setInterval(load, 1000);
+load();
+</script>
+
+</body>
+</html>
